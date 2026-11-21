@@ -48,13 +48,13 @@ PROJEKTE=[
        status=('Vorabversion','Pre-release'),
        de='Schlankes Open-Source-Foto-CMS für ausschließlich eigene Bilder: hochladen, automatisch verkleinern, in Galerien ordnen, Seiten aus Blöcken bauen und als fertiges HTML veröffentlichen, mit Vorschau und Rückgängig. Läuft auf einfachem Webspace mit PHP und SQLite, für den nur FTP nötig ist, oder in Docker. Verwaltung auf Deutsch, auch für Laien.',
        en='A lean open-source photo CMS for your own pictures only: upload, resize automatically, arrange in galleries, build pages from blocks and publish as ready-made HTML, with preview and undo. Runs on simple web hosting with PHP and SQLite that only needs FTP, or in Docker. German-language admin, usable by non-experts.'),
-  # In Entwicklung: IPTC 0.1.0-dev (Repo luro611/iptc privat), Rotorwacht 0.6.0 (luro611/rotorwacht privat), paperless-ngx Backup in Planung ("bald")
+  # In Entwicklung: IPTC 0.1.0-dev (Repo luro611/iptc privat), Rotorwacht 0.8.0 (luro611/rotorwacht privat, Download auf der Seite), paperless-ngx Backup in Planung ("bald")
   dict(ordner='iptc', name='IPT<em>C</em>', version='', lizenz='GPL-3.0', repo=None, status=('In Entwicklung','In development'),
        de='Zeigt alle Metadaten eines Bildes (EXIF, IPTC, XMP, Hersteller-Tags) übersichtlich, durchsuchbar und exportierbar. Bild in den Browser ziehen, fertig. Läuft im eigenen Container im Heimnetz, speichert nichts und verändert keine Originale.',
        en='Shows all metadata of a picture (EXIF, IPTC, XMP, maker tags) clearly, searchable and exportable. Drop an image into the browser, done. Runs in its own container on your home network, stores nothing and never changes originals.'),
-  dict(ordner='rotorwacht', name='Rotor<em>wacht</em>', version='', lizenz='MIT', repo=None, status=('In Entwicklung · Spiel','In development · game'), os='macOS', kategorie='GameApplication',
-       de='Hubschrauber-Rettungsspiel für den Mac: Nach Naturkatastrophen Menschen von Dächern und Anhöhen holen und ins Lager bringen. Sechs Einsätze, drei Stufen, Controller, Bestenliste und ein Übungsmodus. Selbst gebaut mit Swift und SpriteKit.',
-       en='A helicopter rescue game for the Mac: after natural disasters, pick people up from rooftops and hilltops and bring them to the camp. Six missions, three levels, controller support, high scores and a practice mode. Built in-house with Swift and SpriteKit.'),
+  dict(ordner='rotorwacht', name='Rotor<em>wacht</em>', version='', lizenz='MIT', repo=None, status=('Version 0.8.0 · Spiel','Version 0.8.0 · game'), os='macOS', kategorie='GameApplication',
+       de='Hubschrauber-Rettungsspiel für den Mac: Nach Naturkatastrophen Menschen von Dächern und Anhöhen holen und ins Lager bringen. Sechs Einsätze, drei Stufen, Endlosmodus, Controller, Bestenliste und ein Übungsmodus, mit Download. Selbst gebaut mit Swift und SpriteKit.',
+       en='A helicopter rescue game for the Mac: after natural disasters, pick people up from rooftops and hilltops and bring them to the camp. Six missions, three levels, endless mode, controller support, high scores and a practice mode, with download. Built in-house with Swift and SpriteKit.'),
   dict(ordner='paperless-ngx-backup', name='paperless-ngx <em>Backup</em>', version='', lizenz='GPL-3.0', repo=None, status=('Bald','Coming soon'),
        de='Backup und Wiederherstellung für paperless-ngx mit grafischer Oberfläche: Datenbank, Dokumente und Konfiguration konsistent, verschlüsselt und prüfbar sichern und auf einem neuen LXC oder einer VM wiederherstellen. In Planung, kein offizielles paperless-ngx-Projekt.',
        en='Backup and restore for paperless-ngx with a graphical interface: back up database, documents and configuration consistently, encrypted and verifiable, and restore them on a new LXC or VM. In planning, not an official paperless-ngx project.'),
@@ -192,6 +192,23 @@ def lichtkammer_seite(body):
     for k,v in LK_PLATZ.items(): body=body.replace(k,v)
     return body
 
+# Rotorwacht-Download: Mac-ZIP liegt NICHT in git, sondern in extras/rotorwacht-download/ (README dort). Fehlt sie, zeigt die Seite "gerade nicht bereit".
+RW_DIR=ROOT/'extras'/'rotorwacht-download'
+def rotorwacht_paket():
+    import hashlib
+    zips=sorted(RW_DIR.glob('Rotorwacht-*-mac.zip'),key=lambda f:[int(x) if x.isdigit() else x for x in re.split(r'[.\-]',f.name)]) if RW_DIR.exists() else []
+    if not zips: return {}, False
+    z=zips[-1]; mb=lambda de:f'{z.stat().st_size/1e6:.0f} MB'
+    dt=datetime.date.fromtimestamp(z.stat().st_mtime)
+    return {'@@RW_ZIP@@':z.name,'@@RW_VERSION@@':z.name[len('Rotorwacht-'):-len('-mac.zip')],'@@RW_SIZE@@':mb(1),
+            '@@RW_SHA@@':hashlib.sha256(z.read_bytes()).hexdigest(),'@@RW_DATE_DE@@':f'{dt:%d.%m.%Y}','@@RW_DATE_EN@@':f'{dt.day} {dt:%b %Y}'}, True
+RW_PLATZ, RW_DA = rotorwacht_paket()
+def rotorwacht_seite(body):
+    for name,behalten in (('PAKET-DA',RW_DA),('PAKET-FEHLT',not RW_DA)):
+        body=re.sub(rf'<!--{name}-->(.*?)<!--/{name}-->',(lambda m:m.group(1)) if behalten else '',body,flags=re.S)
+    for k,v in RW_PLATZ.items(): body=body.replace(k,v)
+    return body
+
 # Projektseiten: Ordner -> (Titel, Beschreibung, Platzhalter)
 SEITEN={'mediadb':('MediaDB','MediaDB – selbst gehostete Datenbank für CDs, Musikdateien, Filme, Serien und Bücher. Läuft im Heimnetz, Daten bleiben bei dir.',
                    {'<!--EAN-->':ean_svg(),'<!--VERSION-->':version('mediadb')}),
@@ -199,7 +216,7 @@ SEITEN={'mediadb':('MediaDB','MediaDB – selbst gehostete Datenbank für CDs, M
                    {'<!--VERSION-->':version('Proxmox-Permission-Manager')}),
         'lichtkammer':('Lichtkammer · lurohome','Lichtkammer – schlankes Foto-CMS für eigene Bilder: Galerien, Seiten aus Blöcken, Veröffentlichen als fertiges HTML. PHP und SQLite auf einfachem Webspace oder Docker im Homelab. Testversion mit Installations- und Bedienungsanleitung, Download und Echtheitsprüfung.',{}),
         'iptc':('IPTC · lurohome','IPTC – lokale Web-Anwendung, die alle Metadaten eines Bildes (EXIF, IPTC, XMP) ausliest und übersichtlich zeigt. Läuft im Heimnetz, speichert nichts. In Entwicklung.',{}),
-        'rotorwacht':('Rotorwacht · lurohome','Rotorwacht – Hubschrauber-Rettungsspiel für den Mac mit sechs Einsätzen, drei Stufen, Controller und Bestenliste. In Entwicklung.',{}),
+        'rotorwacht':('Rotorwacht · lurohome','Rotorwacht – Hubschrauber-Rettungsspiel für den Mac mit sechs Einsätzen, drei Stufen, Controller und Bestenliste. Mit Download für den Mac.',{}),
         'paperless-ngx-backup':('paperless-ngx Backup · lurohome','paperless-ngx Backup – Backup und Wiederherstellung für paperless-ngx mit grafischer Oberfläche. Bald, in Planung.',{}),
         'homelab-handbuch':('Homelab-Handbuch · lurohome','Homelab-Handbuch – ein Buch für Einsteiger: Schritt für Schritt zum eigenen Homeserver mit Proxmox, jede Anwendung in einem eigenen LXC, verwaltet mit Dockhand. In Arbeit.',{}),
         'vibecoding':('Vibecoding: Mein Segen, meine Zweifel und meine Sucht · lurohome','Warum meine Programme KI-generiert sind, wem der Code gehört und weshalb ich ihn als Open Source weitergebe.',{})}
@@ -207,6 +224,7 @@ for ordner,(title,desc,platz) in SEITEN.items():
     body=(HERE/f'{ordner}.html').read_text(encoding='utf-8')
     for k,v in platz.items(): body=body.replace(k,v)
     if ordner=='lichtkammer': body=lichtkammer_seite(body)
+    if ordner=='rotorwacht': body=rotorwacht_seite(body)
     (DIST/ordner).mkdir()
     if (HERE/'bilder'/ordner).exists(): shutil.copytree(HERE/'bilder'/ordner,DIST/ordner/'bilder')  # z. B. Bildschirmfotos
     proj=[p for p in PROJEKTE if p['ordner']==ordner]
@@ -222,6 +240,11 @@ if LK_DA:
     for f in LK_DIR.iterdir():
         if f.name=='allowed_signers': shutil.copy2(f,DIST/'lichtkammer'/f.name)
         elif f.suffix in ('.zip','.sha256','.sig','.pdf'): shutil.copy2(f,DIST/'lichtkammer'/'download'/f.name)
+
+# Rotorwacht-Download: ZIP aus extras/ nach dist/rotorwacht/download/
+if RW_DA:
+    (DIST/'rotorwacht'/'download').mkdir(parents=True,exist_ok=True)
+    shutil.copy2(RW_DIR/RW_PLATZ['@@RW_ZIP@@'],DIST/'rotorwacht'/'download'/RW_PLATZ['@@RW_ZIP@@'])
 
 # Tipps: Anleitungen aus dem Repo homelab-tipps (liegt neben lurohome oder eine Ebene höher), DE und EN als Markdown
 TIPPS_REPO='luro611/homelab-tipps'
@@ -344,14 +367,14 @@ if TIPPS:
 shutil.copy2(HERE/'favicon.svg',DIST/'favicon.svg')
 llms=(HERE/'llms.txt').read_text(encoding='utf-8')
 llms=llms.replace('<!--PROJEKTE-->','\n'.join(f"- [{p['name'].replace('<em>','').replace('</em>','')}]({SITE}{p['ordner']}/): {p['de']}"
-                                               +(f" Quellcode: https://github.com/{p['repo']}" if p['repo'] else (' Testversion mit Download, Quellcode noch nicht öffentlich.' if p['ordner']=='lichtkammer' else ' Noch nicht veröffentlicht.')) for p in PROJEKTE))
+                                               +(f" Quellcode: https://github.com/{p['repo']}" if p['repo'] else (' Testversion mit Download, Quellcode noch nicht öffentlich.' if p['ordner']=='lichtkammer' else ' Download für den Mac, Quellcode noch nicht öffentlich.' if p['ordner']=='rotorwacht' else ' Noch nicht veröffentlicht.')) for p in PROJEKTE))
 llms=llms.replace('<!--TIPPS-->','\n'.join(f"- [{t['titel'][0]}]({SITE}tipps/{t['ordner']}/): {t['de']}" for t in TIPPS))
 (DIST/'llms.txt').write_text(llms,encoding='utf-8')
 
 z=ROOT/f'lurohome-website-{datetime.date.today().isoformat()}.zip'
 with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED) as zf:
     for f in sorted(DIST.rglob('*')):
-        if f.is_file() and 'lichtkammer/download/' not in f.relative_to(DIST).as_posix(): zf.write(f,f.relative_to(DIST).as_posix())  # Lichtkammer-Download nicht ins Zip (zu groß, geht per deploy.sh)
+        if f.is_file() and not any(x in f.relative_to(DIST).as_posix() for x in ('lichtkammer/download/','rotorwacht/download/')): zf.write(f,f.relative_to(DIST).as_posix())  # Lichtkammer-Download nicht ins Zip (zu groß, geht per deploy.sh)
 print('fertig:',z)
 print(f'Version {VERSION} (Commit {COMMIT})')
 if GEAENDERT:
