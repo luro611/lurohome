@@ -48,11 +48,11 @@ PROJEKTE=[
        status=('Vorabversion','Pre-release'),
        de='Schlankes Open-Source-Foto-CMS für ausschließlich eigene Bilder: hochladen, automatisch verkleinern, in Galerien ordnen, Seiten aus Blöcken bauen und als fertiges HTML veröffentlichen, mit Vorschau und Rückgängig. Läuft auf einfachem Webspace mit PHP und SQLite, für den nur FTP nötig ist, oder in Docker. Verwaltung auf Deutsch, auch für Laien.',
        en='A lean open-source photo CMS for your own pictures only: upload, resize automatically, arrange in galleries, build pages from blocks and publish as ready-made HTML, with preview and undo. Runs on simple web hosting with PHP and SQLite that only needs FTP, or in Docker. German-language admin, usable by non-experts.'),
-  # In Entwicklung: IPTC 0.1.0-dev (Repo luro611/iptc privat), Rotorwacht 0.9.0 (luro611/rotorwacht öffentlich, Download auf der Seite), paperless-ngx Backup in Planung ("bald")
+  # In Entwicklung: IPTC 0.1.0-dev (Repo luro611/iptc privat), Rotorwacht (Version aus dem ZIP-Namen; luro611/rotorwacht öffentlich, Download auf der Seite), paperless-ngx Backup in Planung ("bald")
   dict(ordner='iptc', name='IPT<em>C</em>', version='', lizenz='GPL-3.0', repo=None, status=('In Entwicklung','In development'),
        de='Zeigt alle Metadaten eines Bildes (EXIF, IPTC, XMP, Hersteller-Tags) übersichtlich, durchsuchbar und exportierbar. Bild in den Browser ziehen, fertig. Läuft im eigenen Container im Heimnetz, speichert nichts und verändert keine Originale.',
        en='Shows all metadata of a picture (EXIF, IPTC, XMP, maker tags) clearly, searchable and exportable. Drop an image into the browser, done. Runs in its own container on your home network, stores nothing and never changes originals.'),
-  dict(ordner='rotorwacht', name='Rotor<em>wacht</em>', version='', lizenz='MIT', repo='luro611/rotorwacht', status=('Version 0.9.0 · Spiel','Version 0.9.0 · game'), os='macOS', kategorie='GameApplication',
+  dict(ordner='rotorwacht', name='Rotor<em>wacht</em>', version='', lizenz='MIT', repo='luro611/rotorwacht', status=('Spiel','Game'), os='macOS', kategorie='GameApplication',
        de='Hubschrauber-Rettungsspiel für den Mac: Nach Naturkatastrophen Menschen von Dächern und Anhöhen holen und ins Lager bringen. Zehn Einsätze, fünf Stufen, Endlosmodus, Controller, Bestenliste und ein Übungsmodus, mit Download. Selbst gebaut mit Swift und SpriteKit.',
        en='A helicopter rescue game for the Mac: after natural disasters, pick people up from rooftops and hilltops and bring them to the camp. Ten missions, five levels, endless mode, controller support, high scores and a practice mode, with download. Built in-house with Swift and SpriteKit.'),
   dict(ordner='paperless-ngx-backup', name='paperless-ngx <em>Backup</em>', version='', lizenz='GPL-3.0', repo=None, status=('Bald','Coming soon'),
@@ -78,6 +78,26 @@ PERSON={'@type':'Person','@id':SITE+'#person','name':'Lutz Rothe','url':'https:/
 WEBSITE={'@type':'WebSite','@id':SITE+'#website','url':SITE,'name':'lurohome','inLanguage':['de','en'],'publisher':{'@id':SITE+'#person'}}
 URLS=[]
 
+# Rotorwacht-Download: Mac-ZIP liegt NICHT in git, sondern in extras/rotorwacht-download/ (README dort). Fehlt sie, zeigt die Seite "gerade nicht bereit".
+RW_DIR=ROOT/'extras'/'rotorwacht-download'
+def rotorwacht_paket():
+    import hashlib
+    zips=sorted(RW_DIR.glob('Rotorwacht-*-mac.zip'),key=lambda f:[int(x) if x.isdigit() else x for x in re.split(r'[.\-]',f.name)]) if RW_DIR.exists() else []
+    if not zips: return {}, False
+    z=zips[-1]; mb=lambda de:f'{z.stat().st_size/1e6:.0f} MB'
+    dt=datetime.date.fromtimestamp(z.stat().st_mtime)
+    return {'@@RW_ZIP@@':z.name,'@@RW_VERSION@@':z.name[len('Rotorwacht-'):-len('-mac.zip')],'@@RW_SIZE@@':mb(1),
+            '@@RW_SHA@@':hashlib.sha256(z.read_bytes()).hexdigest(),'@@RW_DATE_DE@@':f'{dt:%d.%m.%Y}','@@RW_DATE_EN@@':f'{dt.day} {dt:%b %Y}'}, True
+RW_PLATZ, RW_DA = rotorwacht_paket()
+def rotorwacht_seite(body):
+    for name,behalten in (('PAKET-DA',RW_DA),('PAKET-FEHLT',not RW_DA)):
+        body=re.sub(rf'<!--{name}-->(.*?)<!--/{name}-->',(lambda m:m.group(1)) if behalten else '',body,flags=re.S)
+    for k,v in RW_PLATZ.items(): body=body.replace(k,v)
+    return body.replace('@@RW_VERSION@@','–')
+if RW_DA:  # Kennzeichen der Projektkarte folgt der Version im ZIP-Namen
+    v=RW_PLATZ['@@RW_VERSION@@']
+    next(p for p in PROJEKTE if p['ordner']=='rotorwacht')['status']=(f'Version {v} · Spiel',f'Version {v} · game')
+
 def software(p, beschreibung):
     """Projekt aus PROJEKTE als SoftwareApplication (oder als Book bei art='buch')"""
     if p.get('art')=='buch':
@@ -92,6 +112,14 @@ def software(p, beschreibung):
     if p['repo']: d['sameAs']='https://github.com/'+p['repo']
     return d
 
+# Vorschaubild beim Teilen von Links (Datei unter src/bilder/<ordner>/): Ordner -> (Datei, Breite, Höhe)
+TEILBILD={'rotorwacht':'bohrinsel.jpg','permlens':'uebersicht.png'}
+def teilbild(pfad):
+    datei=TEILBILD.get(pfad.rstrip('/'))
+    if not datei or not (HERE/'bilder'/pfad/datei).exists(): return '<meta name="twitter:card" content="summary">\n'
+    return (f'<meta property="og:image" content="{SITE}{pfad}bilder/{datei}">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n')
+
 def kopf(title, desc, pfad, extra=()):
     url=SITE+pfad; URLS.append(url)
     seite={'@type':'WebPage','@id':url,'url':url,'name':title,'description':desc,'inLanguage':['de','en'],
@@ -102,7 +130,7 @@ def kopf(title, desc, pfad, extra=()):
             '<meta name="robots" content="index,follow">\n<meta name="author" content="Lutz Rothe">\n'
             '<meta property="og:type" content="website">\n<meta property="og:locale" content="de_DE">\n<meta property="og:locale:alternate" content="en_GB">\n'
             f'<meta property="og:site_name" content="lurohome">\n<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n'
-            f'<meta property="og:url" content="{url}">\n<meta name="twitter:card" content="summary">\n'
+            f'<meta property="og:url" content="{url}">\n{teilbild(pfad)}'
             f'<script type="application/ld+json">{ld}</script>\n')
 
 def page(title, desc, body, tiefe=0, pfad='', extra=()):
@@ -190,23 +218,6 @@ def lichtkammer_seite(body):
         body=re.sub(rf'<!--{name}-->(.*?)<!--/{name}-->',(lambda m:m.group(1)) if behalten else '',body,flags=re.S)
     teil('PAKET-DA',LK_DA); teil('PAKET-FEHLT',not LK_DA); teil('SIG-AKTIV',LK_DA and LK_SIG); teil('SIG-FEHLT',not (LK_DA and LK_SIG))
     for k,v in LK_PLATZ.items(): body=body.replace(k,v)
-    return body
-
-# Rotorwacht-Download: Mac-ZIP liegt NICHT in git, sondern in extras/rotorwacht-download/ (README dort). Fehlt sie, zeigt die Seite "gerade nicht bereit".
-RW_DIR=ROOT/'extras'/'rotorwacht-download'
-def rotorwacht_paket():
-    import hashlib
-    zips=sorted(RW_DIR.glob('Rotorwacht-*-mac.zip'),key=lambda f:[int(x) if x.isdigit() else x for x in re.split(r'[.\-]',f.name)]) if RW_DIR.exists() else []
-    if not zips: return {}, False
-    z=zips[-1]; mb=lambda de:f'{z.stat().st_size/1e6:.0f} MB'
-    dt=datetime.date.fromtimestamp(z.stat().st_mtime)
-    return {'@@RW_ZIP@@':z.name,'@@RW_VERSION@@':z.name[len('Rotorwacht-'):-len('-mac.zip')],'@@RW_SIZE@@':mb(1),
-            '@@RW_SHA@@':hashlib.sha256(z.read_bytes()).hexdigest(),'@@RW_DATE_DE@@':f'{dt:%d.%m.%Y}','@@RW_DATE_EN@@':f'{dt.day} {dt:%b %Y}'}, True
-RW_PLATZ, RW_DA = rotorwacht_paket()
-def rotorwacht_seite(body):
-    for name,behalten in (('PAKET-DA',RW_DA),('PAKET-FEHLT',not RW_DA)):
-        body=re.sub(rf'<!--{name}-->(.*?)<!--/{name}-->',(lambda m:m.group(1)) if behalten else '',body,flags=re.S)
-    for k,v in RW_PLATZ.items(): body=body.replace(k,v)
     return body
 
 # Projektseiten: Ordner -> (Titel, Beschreibung, Platzhalter)
