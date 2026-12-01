@@ -113,7 +113,7 @@ def software(p, beschreibung):
     return d
 
 # Vorschaubild beim Teilen von Links (Datei unter src/bilder/<ordner>/): Ordner -> (Datei, Breite, Höhe)
-TEILBILD={'rotorwacht':'bohrinsel.jpg','permlens':'uebersicht.png'}
+TEILBILD={'rotorwacht':'tunnel-pass.jpg','permlens':'uebersicht.png'}
 def teilbild(pfad):
     datei=TEILBILD.get(pfad.rstrip('/'))
     if not datei or not (HERE/'bilder'/pfad/datei).exists(): return '<meta name="twitter:card" content="summary">\n'
