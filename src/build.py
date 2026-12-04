@@ -227,7 +227,7 @@ SEITEN={'mediadb':('MediaDB','MediaDB – selbst gehostete Datenbank für CDs, M
                    {'<!--VERSION-->':version('Proxmox-Permission-Manager')}),
         'lichtkammer':('Lichtkammer · lurohome','Lichtkammer – schlankes Foto-CMS für eigene Bilder: Galerien, Seiten aus Blöcken, Veröffentlichen als fertiges HTML. PHP und SQLite auf einfachem Webspace oder Docker im Homelab. Testversion mit Installations- und Bedienungsanleitung, Download und Echtheitsprüfung.',{}),
         'iptc':('IPTC · lurohome','IPTC – lokale Web-Anwendung, die alle Metadaten eines Bildes (EXIF, IPTC, XMP) ausliest und übersichtlich zeigt. Läuft im Heimnetz, speichert nichts. In Entwicklung.',{}),
-        'rotorwacht':('Rotorwacht · lurohome','Rotorwacht – Hubschrauber-Rettungsspiel für den Mac mit zehn Einsätzen, fünf Stufen, Controller und Bestenliste. Mit Download für den Mac.',{}),
+        'rotorwacht':('Rotorwacht · lurohome','Rotorwacht – Hubschrauber-Rettungsspiel für den Mac mit zehn Einsätzen, fünf Stufen, Zwischenzielen, Funk, Controller und Bestenliste. Mit Download für den Mac.',{}),
         'paperless-ngx-backup':('paperless-ngx Backup · lurohome','paperless-ngx Backup – Backup und Wiederherstellung für paperless-ngx mit grafischer Oberfläche. Bald, in Planung.',{}),
         'homelab-handbuch':('Homelab-Handbuch · lurohome','Homelab-Handbuch – ein Buch für Einsteiger: Schritt für Schritt zum eigenen Homeserver mit Proxmox, jede Anwendung in einem eigenen LXC, verwaltet mit Dockhand. In Arbeit.',{}),
         'vibecoding':('Vibecoding: Mein Segen, meine Zweifel und meine Sucht · lurohome','Warum meine Programme KI-generiert sind, wem der Code gehört und weshalb ich ihn als Open Source weitergebe.',{})}
