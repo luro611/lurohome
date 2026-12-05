@@ -23,7 +23,7 @@ Statische Website von Lutz (luro): Übersicht der Hobbyprojekte, je eine Projekt
 - neue oder umgeschriebene Texte
 - Impressum und Datenschutzerklärung
 - Gestaltung (CSS, Aufbau, Logos, Bilder)
-- **jeder Upload** (`./deploy.sh --jetzt`): erst Probelauf zeigen, dann auf ausdrückliche Freigabe warten. Eine Freigabe gilt nur für diesen einen Upload.
+- **jeder Upload** (`./deploy.sh --jetzt`): erst Probelauf zeigen, dann auf ausdrückliche Freigabe warten. Eine Freigabe gilt nur für diesen einen Upload. **Änderung (Lutz, 05.12.2026):** Die Freigabe darf auch aus einer anderen Sitzung von Lutz kommen, wenn sie dort wörtlich von Lutz stammt (z. B. „ja, hochladen und deployen“) und genau diesen Upload meint. Dann muss in diesem Chat nicht noch einmal nachgefragt werden. Der Probelauf kommt weiterhin zuerst.
 
 **Nie:** Passwörter eingeben oder in Dateien schreiben, über GitHub Actions oder andere Automatik hochladen, mit `--delete` auf dem Server löschen.
 
