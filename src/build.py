@@ -55,6 +55,9 @@ PROJEKTE=[
   dict(ordner='rotorwacht', name='Rotor<em>wacht</em>', version='', lizenz='MIT', repo='luro611/rotorwacht', status=('Spiel','Game'), os='macOS', kategorie='GameApplication',
        de='Hubschrauber-Rettungsspiel für den Mac: Nach Naturkatastrophen Menschen von Dächern und Anhöhen holen und ins Lager bringen. Zehn Einsätze, fünf Stufen, Endlosmodus, Controller, Bestenliste und ein Übungsmodus, mit Download. Selbst gebaut mit Swift und SpriteKit.',
        en='A helicopter rescue game for the Mac: after natural disasters, pick people up from rooftops and hilltops and bring them to the camp. Ten missions, five levels, endless mode, controller support, high scores and a practice mode, with download. Built in-house with Swift and SpriteKit.'),
+  dict(ordner='spiegelwerk', name='Spiegel<em>werk</em>', version='', lizenz='GPL-3.0', repo=None, status=('Frühe Version · Mac-App','Early version · Mac app'), os='macOS',
+       de='Mac-App für Backups mit rsync, ohne Terminal: Quelle und Ziel wählen, erst vergleichen, dann kopieren. Der Schwerpunkt ist Löschschutz: Prüflauf, Höchstzahl, Papierkorb im Ziel und Notbremsen. Deutsch und Englisch, mit Download.',
+       en='A Mac app for backups with rsync, no Terminal needed: choose source and destination, compare first, then copy. The focus is deletion safety: dry run, maximum count, trash in the destination and emergency brakes. German and English, with download.'),
   dict(ordner='paperless-ngx-backup', name='paperless-ngx <em>Backup</em>', version='', lizenz='GPL-3.0', repo=None, status=('Bald','Coming soon'),
        de='Backup und Wiederherstellung für paperless-ngx mit grafischer Oberfläche: Datenbank, Dokumente und Konfiguration konsistent, verschlüsselt und prüfbar sichern und auf einem neuen LXC oder einer VM wiederherstellen. In Planung, kein offizielles paperless-ngx-Projekt.',
        en='Backup and restore for paperless-ngx with a graphical interface: back up database, documents and configuration consistently, encrypted and verifiable, and restore them on a new LXC or VM. In planning, not an official paperless-ngx project.'),
@@ -97,6 +100,26 @@ def rotorwacht_seite(body):
 if RW_DA:  # Kennzeichen der Projektkarte folgt der Version im ZIP-Namen
     v=RW_PLATZ['@@RW_VERSION@@']
     next(p for p in PROJEKTE if p['ordner']=='rotorwacht')['status']=(f'Version {v} · Spiel',f'Version {v} · game')
+
+# Spiegelwerk-Download: wie Rotorwacht, ZIP in extras/spiegelwerk-download/ (README dort)
+SW_DIR=ROOT/'extras'/'spiegelwerk-download'
+def spiegelwerk_paket():
+    import hashlib
+    zips=sorted(SW_DIR.glob('Spiegelwerk-*.zip'),key=lambda f:[int(x) if x.isdigit() else x for x in re.split(r'[.\-]',f.name)]) if SW_DIR.exists() else []
+    if not zips: return {}, False
+    z=zips[-1]; dt=datetime.date.fromtimestamp(z.stat().st_mtime)
+    return {'@@SW_ZIP@@':z.name,'@@SW_VERSION@@':z.name[len('Spiegelwerk-'):-len('.zip')],'@@SW_SIZE@@':f'{z.stat().st_size/1e6:.1f} MB'.replace('.',','),
+            '@@SW_SIZE_EN@@':f'{z.stat().st_size/1e6:.1f} MB',
+            '@@SW_SHA@@':hashlib.sha256(z.read_bytes()).hexdigest(),'@@SW_DATE_DE@@':f'{dt:%d.%m.%Y}','@@SW_DATE_EN@@':f'{dt.day} {dt:%b %Y}'}, True
+SW_PLATZ, SW_DA = spiegelwerk_paket()
+def spiegelwerk_seite(body):
+    for name,behalten in (('PAKET-DA',SW_DA),('PAKET-FEHLT',not SW_DA)):
+        body=re.sub(rf'<!--{name}-->(.*?)<!--/{name}-->',(lambda m:m.group(1)) if behalten else '',body,flags=re.S)
+    for k,v in SW_PLATZ.items(): body=body.replace(k,v)
+    return body.replace('@@SW_VERSION@@','–')
+if SW_DA:
+    v=SW_PLATZ['@@SW_VERSION@@']
+    next(p for p in PROJEKTE if p['ordner']=='spiegelwerk')['status']=(f'Version {v} · Mac-App',f'Version {v} · Mac app')
 
 def software(p, beschreibung):
     """Projekt aus PROJEKTE als SoftwareApplication (oder als Book bei art='buch')"""
@@ -228,6 +251,7 @@ SEITEN={'mediadb':('MediaDB','MediaDB – selbst gehostete Datenbank für CDs, M
         'lichtkammer':('Lichtkammer · lurohome','Lichtkammer – schlankes Foto-CMS für eigene Bilder: Galerien, Seiten aus Blöcken, Veröffentlichen als fertiges HTML. PHP und SQLite auf einfachem Webspace oder Docker im Homelab. Testversion mit Installations- und Bedienungsanleitung, Download und Echtheitsprüfung.',{}),
         'iptc':('IPTC · lurohome','IPTC – lokale Web-Anwendung, die alle Metadaten eines Bildes (EXIF, IPTC, XMP) ausliest und übersichtlich zeigt. Läuft im Heimnetz, speichert nichts. In Entwicklung.',{}),
         'rotorwacht':('Rotorwacht · lurohome','Rotorwacht – Hubschrauber-Rettungsspiel für den Mac mit zehn Einsätzen, fünf Stufen, Zwischenzielen, Funk, Controller und Bestenliste. Mit Download für den Mac.',{}),
+        'spiegelwerk':('Spiegelwerk · lurohome','Spiegelwerk – Mac-App für Backups mit rsync ohne Terminal: vergleichen, kopieren, exakte Kopie mit Löschschutz. Frühe Version mit Anleitung und Download.',{}),
         'paperless-ngx-backup':('paperless-ngx Backup · lurohome','paperless-ngx Backup – Backup und Wiederherstellung für paperless-ngx mit grafischer Oberfläche. Bald, in Planung.',{}),
         'homelab-handbuch':('Homelab-Handbuch · lurohome','Homelab-Handbuch – ein Buch für Einsteiger: Schritt für Schritt zum eigenen Homeserver mit Proxmox, jede Anwendung in einem eigenen LXC, verwaltet mit Dockhand. In Arbeit.',{}),
         'vibecoding':('Vibecoding: Mein Segen, meine Zweifel und meine Sucht · lurohome','Warum meine Programme KI-generiert sind, wem der Code gehört und weshalb ich ihn als Open Source weitergebe.',{})}
@@ -236,6 +260,7 @@ for ordner,(title,desc,platz) in SEITEN.items():
     for k,v in platz.items(): body=body.replace(k,v)
     if ordner=='lichtkammer': body=lichtkammer_seite(body)
     if ordner=='rotorwacht': body=rotorwacht_seite(body)
+    if ordner=='spiegelwerk': body=spiegelwerk_seite(body)
     (DIST/ordner).mkdir()
     if (HERE/'bilder'/ordner).exists(): shutil.copytree(HERE/'bilder'/ordner,DIST/ordner/'bilder')  # z. B. Bildschirmfotos
     proj=[p for p in PROJEKTE if p['ordner']==ordner]
@@ -256,6 +281,11 @@ if LK_DA:
 if RW_DA:
     (DIST/'rotorwacht'/'download').mkdir(parents=True,exist_ok=True)
     shutil.copy2(RW_DIR/RW_PLATZ['@@RW_ZIP@@'],DIST/'rotorwacht'/'download'/RW_PLATZ['@@RW_ZIP@@'])
+
+# Spiegelwerk-Download: ZIP aus extras/ nach dist/spiegelwerk/download/
+if SW_DA:
+    (DIST/'spiegelwerk'/'download').mkdir(parents=True,exist_ok=True)
+    shutil.copy2(SW_DIR/SW_PLATZ['@@SW_ZIP@@'],DIST/'spiegelwerk'/'download'/SW_PLATZ['@@SW_ZIP@@'])
 
 # Tipps: Anleitungen aus dem Repo homelab-tipps (liegt neben lurohome oder eine Ebene höher), DE und EN als Markdown
 TIPPS_REPO='luro611/homelab-tipps'
@@ -378,14 +408,14 @@ if TIPPS:
 shutil.copy2(HERE/'favicon.svg',DIST/'favicon.svg')
 llms=(HERE/'llms.txt').read_text(encoding='utf-8')
 llms=llms.replace('<!--PROJEKTE-->','\n'.join(f"- [{p['name'].replace('<em>','').replace('</em>','')}]({SITE}{p['ordner']}/): {p['de']}"
-                                               +(f" Quellcode: https://github.com/{p['repo']}" if p['repo'] else (' Testversion mit Download, Quellcode noch nicht öffentlich.' if p['ordner']=='lichtkammer' else ' Download für den Mac, Quellcode noch nicht öffentlich.' if p['ordner']=='rotorwacht' else ' Noch nicht veröffentlicht.')) for p in PROJEKTE))
+                                               +(f" Quellcode: https://github.com/{p['repo']}" if p['repo'] else (' Testversion mit Download, Quellcode noch nicht öffentlich.' if p['ordner']=='lichtkammer' else ' Download für den Mac, Quellcode noch nicht öffentlich.' if p['ordner'] in ('rotorwacht','spiegelwerk') else ' Noch nicht veröffentlicht.')) for p in PROJEKTE))
 llms=llms.replace('<!--TIPPS-->','\n'.join(f"- [{t['titel'][0]}]({SITE}tipps/{t['ordner']}/): {t['de']}" for t in TIPPS))
 (DIST/'llms.txt').write_text(llms,encoding='utf-8')
 
 z=ROOT/f'lurohome-website-{datetime.date.today().isoformat()}.zip'
 with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED) as zf:
     for f in sorted(DIST.rglob('*')):
-        if f.is_file() and not any(x in f.relative_to(DIST).as_posix() for x in ('lichtkammer/download/','rotorwacht/download/')): zf.write(f,f.relative_to(DIST).as_posix())  # Lichtkammer-Download nicht ins Zip (zu groß, geht per deploy.sh)
+        if f.is_file() and not any(x in f.relative_to(DIST).as_posix() for x in ('lichtkammer/download/','rotorwacht/download/','spiegelwerk/download/')): zf.write(f,f.relative_to(DIST).as_posix())  # Lichtkammer-Download nicht ins Zip (zu groß, geht per deploy.sh)
 print('fertig:',z)
 print(f'Version {VERSION} (Commit {COMMIT})')
 if GEAENDERT:

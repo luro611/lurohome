@@ -1,0 +1,122 @@
+<div class="shell">
+<nav aria-label="Hauptnavigation">
+  <a class="brand" href="#top">Spiegel<em>werk</em></a>
+  <div class="links">
+    <a href="../">← lurohome</a>
+    <a href="#app"><span lang="de">Die App</span><span lang="en">The app</span></a>
+    <a href="#anleitung"><span lang="de">Anleitung</span><span lang="en">Guide</span></a>
+    <a href="#download">Download</a>
+    <a href="#stand"><span lang="de">Stand</span><span lang="en">Status</span></a>
+    <a href="#hinweis"><span lang="de">Hinweis</span><span lang="en">Note</span></a>
+  </div>
+  <div class="pill" role="group" aria-label="Sprache / Language"><button type="button" id="lang-de" data-lang="de" aria-pressed="true">DE</button><button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button></div>
+  <div class="pill"><button type="button" id="theme" aria-label="Farbschema wechseln">◐ Theme</button></div>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <p class="eyebrow"><span lang="de">Backup · Mac · Swift · rsync</span><span lang="en">Backup · Mac · Swift · rsync</span></p>
+    <h1>Spiegel<em>werk</em></h1>
+    <p class="intro"><span lang="de"><strong>Backups mit rsync, ohne Terminal.</strong> Eine Mac-App, die Ordner von einer Quelle in ein Ziel sichert: erst vergleichen, dann kopieren. Der Schwerpunkt ist der Schutz vor versehentlichem Löschen.</span><span lang="en"><strong>Backups with rsync, no Terminal.</strong> A Mac app that backs up folders from a source to a destination: compare first, then copy. The focus is protection against accidental deletion.</span></p>
+    <p class="status"><span class="tag on">Version @@SW_VERSION@@</span> <span lang="de">Frühe Version (0.x). Zum Download für den Mac, unnotarisiert. Es gibt noch keinen Zeitplan und keine SSH-Ziele, Genaueres unter „Stand“.</span><span lang="en">Early version (0.x). Available to download for the Mac, not notarised. There is no schedule and there are no SSH destinations yet, see “Status”.</span></p>
+    <p class="actions" style="margin-top:20px"><a class="btn" href="#download"><span lang="de">Zum Download</span><span lang="en">Go to download</span></a><a class="btn ghost" href="#anleitung"><span lang="de">Zur Anleitung</span><span lang="en">To the guide</span></a></p>
+  </div>
+</header>
+
+<section id="app">
+  <p class="eyebrow"><span lang="de">Die App</span><span lang="en">The app</span></p>
+  <h2><span lang="de">Erst <em>vergleichen</em>, dann kopieren</span><span lang="en">Compare <em>first</em>, then copy</span></h2>
+  <p class="lead" style="max-width:760px"><span lang="de">Spiegelwerk richtet Backups nur in eine Richtung ein: von einer Quelle in ein Ziel. Im Hintergrund arbeitet rsync, du musst aber keinen Befehl tippen. Die App ist ein natives Mac-Programm in Swift und SwiftUI, läuft ab macOS 15 auf Apple-Chip und Intel-Macs und ist auf Deutsch und Englisch bedienbar.</span><span lang="en">Spiegelwerk sets up backups in one direction only: from a source to a destination. rsync does the work behind the scenes, but you never type a command. The app is a native Mac program written in Swift and SwiftUI, runs on macOS 15 or newer on Apple silicon and Intel Macs and comes in German and English.</span></p>
+  <div class="grid">
+    <div><p class="kicker"><span lang="de">Baustein</span><span lang="en">Module</span></p><h3><span lang="de">Vergleichen</span><span lang="en">Compare</span></h3><p><span lang="de">Eine Vorschau, die nichts verändert. Du siehst, was neu ist, was sich geändert hat und was nur im Ziel liegt, bevor irgendetwas passiert.</span><span lang="en">A preview that changes nothing. You see what is new, what has changed and what exists only in the destination before anything happens.</span></p></div>
+    <div><p class="kicker"><span lang="de">Baustein</span><span lang="en">Module</span></p><h3><span lang="de">Kopieren</span><span lang="en">Copy</span></h3><p><span lang="de">Neues und Geändertes wandert ins Ziel. Was dort sonst noch liegt, bleibt unberührt.</span><span lang="en">New and changed files go to the destination. Anything else already there stays untouched.</span></p></div>
+    <div><p class="kicker"><span lang="de">Baustein</span><span lang="en">Module</span></p><h3><span lang="de">Exakte Kopie</span><span lang="en">Exact copy</span></h3><p><span lang="de">Das Ziel wird zum Spiegelbild der Quelle: Was in der Quelle fehlt, wird im Ziel gelöscht. Damit das nicht schiefgeht, gibt es zuerst einen Probelauf, eine Höchstzahl für Löschungen und einen Papierkorb im Ziel.</span><span lang="en">The destination becomes a mirror of the source: what is missing in the source is deleted in the destination. To keep that safe there is a dry run first, a maximum count for deletions and a trash folder in the destination.</span></p></div>
+    <div><p class="kicker"><span lang="de">Baustein</span><span lang="en">Module</span></p><h3><span lang="de">Papierkorb aufräumen</span><span lang="en">Empty the trash</span></h3><p><span lang="de">Der Papierkorb im Ziel sammelt Gelöschtes. Hier räumst du ihn gezielt auf, wenn du sicher bist, dass nichts mehr gebraucht wird.</span><span lang="en">The trash in the destination collects what was deleted. Here you clear it out deliberately once you are sure nothing is needed any more.</span></p></div>
+    <div><p class="kicker"><span lang="de">Schwerpunkt</span><span lang="en">Focus</span></p><h3><span lang="de">Löschschutz</span><span lang="en">Deletion safety</span></h3><p><span lang="de">Prüflauf, Höchstzahl, Papierkorb und Notbremsen: Wenn auffällig viel gelöscht würde, hält die App an, statt es einfach zu tun.</span><span lang="en">Dry run, maximum count, trash and emergency brakes: if an unusual amount would be deleted, the app stops instead of just doing it.</span></p></div>
+    <div><p class="kicker"><span lang="de">Technik</span><span lang="en">Under the hood</span></p><h3><span lang="de">Eigenes rsync 3.5.2</span><span lang="en">Bundled rsync 3.5.2</span></h3><p><span lang="de">Die App bringt rsync 3.5.2 mit und hängt damit nicht vom rsync des Macs ab, das seit macOS 15 eine eingeschränkte Ersatzfassung ist. Nichts muss installiert werden.</span><span lang="en">The app ships rsync 3.5.2, so it does not depend on the Mac’s own rsync, which since macOS 15 is a restricted replacement. Nothing needs to be installed.</span></p></div>
+  </div>
+</section>
+
+<section id="anleitung">
+  <p class="eyebrow"><span lang="de">Anleitung</span><span lang="en">Guide</span></p>
+  <h2><span lang="de">In <em>wenigen Schritten</em> zum ersten Backup</span><span lang="en">Your first backup in <em>a few steps</em></span></h2>
+  <div class="two">
+    <div>
+      <h3><span lang="de">1. Installieren</span><span lang="en">1. Install</span></h3>
+      <ol class="steps">
+        <li><span><span lang="de">Die Zip-Datei laden (Abschnitt „Download“) und per Doppelklick entpacken.</span><span lang="en">Download the zip file (section “Download”) and double-click it to unpack.</span></span></li>
+        <li><span><span lang="de"><span class="mono">Spiegelwerk.app</span> in den Ordner „Programme“ ziehen.</span><span lang="en">Drag <span class="mono">Spiegelwerk.app</span> into the “Applications” folder.</span></span></li>
+        <li><span><span lang="de">Erster Start: Rechtsklick auf die App, „Öffnen“, im Fenster noch einmal „Öffnen“. Das ist nur beim ersten Mal nötig, weil die App nicht von Apple notarisiert ist (ich habe kein Apple-Entwicklerkonto).</span><span lang="en">First start: right-click the app, “Open”, then “Open” again in the dialog. This is only needed the first time because the app is not notarised by Apple (I do not have an Apple developer account).</span></span></li>
+        <li><span><span lang="de">Blockiert macOS sie trotzdem: Systemeinstellungen, Datenschutz &amp; Sicherheit, bei Spiegelwerk „Trotzdem öffnen“.</span><span lang="en">If macOS still blocks it: System Settings, Privacy &amp; Security, “Open Anyway” next to Spiegelwerk.</span></span></li>
+      </ol>
+    </div>
+    <div>
+      <h3><span lang="de">2. Backup einrichten</span><span lang="en">2. Set up a backup</span></h3>
+      <ol class="steps">
+        <li><span><span lang="de">Einen neuen Auftrag anlegen und ihm einen Namen geben, zum Beispiel „Fotos“.</span><span lang="en">Create a new job and give it a name, for example “Photos”.</span></span></li>
+        <li><span><span lang="de">Quelle wählen (der Ordner, der gesichert werden soll) und Ziel (zum Beispiel eine externe Festplatte).</span><span lang="en">Choose the source (the folder to back up) and the destination (for example an external drive).</span></span></li>
+        <li><span><span lang="de"><strong>Vergleichen</strong> drücken. Das ändert nichts, du siehst nur, was neu, geändert oder nur im Ziel ist.</span><span lang="en">Press <strong>Compare</strong>. This changes nothing, you only see what is new, changed or only in the destination.</span></span></li>
+        <li><span><span lang="de">Passt alles, <strong>Kopieren</strong> starten. Wer das Ziel zum genauen Spiegelbild machen will, nimmt <strong>Exakte Kopie</strong>; dort bitte den Probelauf ansehen, bevor es ernst wird.</span><span lang="en">If everything looks right, start <strong>Copy</strong>. To make the destination an exact mirror, use <strong>Exact copy</strong>; look at the dry run there before it gets serious.</span></span></li>
+      </ol>
+    </div>
+  </div>
+  <p class="small" style="margin-top:20px;max-width:760px"><span lang="de"><strong>Wichtig:</strong> Ein Backup ist erst etwas wert, wenn du es zurückholen kannst. Prüfe nach dem ersten Lauf, ob die Dateien im Ziel vollständig sind und sich öffnen lassen, und teste das Wiederherstellen ab und zu an einer unwichtigen Datei. Wichtiges gehört zusätzlich an einen zweiten Ort.</span><span lang="en"><strong>Important:</strong> a backup is only worth something if you can get your files back. After the first run, check that the files in the destination are complete and open properly, and now and then test restoring an unimportant file. Anything important also belongs in a second place.</span></p>
+</section>
+
+<section id="download">
+  <p class="eyebrow">Download</p>
+  <h2><span lang="de">Spiegelwerk <em>für den Mac</em></span><span lang="en">Spiegelwerk <em>for the Mac</em></span></h2>
+  <!--PAKET-DA-->
+  <div class="two">
+    <div>
+      <p class="actions" style="margin-top:0"><a class="btn" href="download/@@SW_ZIP@@" download><span lang="de">Spiegelwerk laden (@@SW_SIZE@@)</span><span lang="en">Download Spiegelwerk (@@SW_SIZE_EN@@)</span></a></p>
+      <p class="small" style="margin-top:20px;max-width:none"><span lang="de">Prüfsumme im Terminal vergleichen: <span class="mono">shasum -a 256 ~/Downloads/@@SW_ZIP@@</span></span><span lang="en">Compare the checksum in Terminal: <span class="mono">shasum -a 256 ~/Downloads/@@SW_ZIP@@</span></span></p>
+      <p class="small" style="max-width:none"><span lang="de">Die App ist unnotarisiert, den ersten Start erklärt die Anleitung oben.</span><span lang="en">The app is not notarised, the guide above explains the first start.</span></p>
+    </div>
+    <div>
+      <dl class="facts">
+        <dt>Version</dt><dd>@@SW_VERSION@@</dd>
+        <dt><span lang="de">Datei</span><span lang="en">File</span></dt><dd><a class="mono" href="download/@@SW_ZIP@@">@@SW_ZIP@@</a></dd>
+        <dt><span lang="de">Größe</span><span lang="en">Size</span></dt><dd><span lang="de">@@SW_SIZE@@</span><span lang="en">@@SW_SIZE_EN@@</span></dd>
+        <dt><span lang="de">Stand</span><span lang="en">Date</span></dt><dd><span lang="de">@@SW_DATE_DE@@</span><span lang="en">@@SW_DATE_EN@@</span></dd>
+        <dt>SHA-256</dt><dd><span class="mono" style="overflow-wrap:anywhere">@@SW_SHA@@</span></dd>
+        <dt><span lang="de">Plattform</span><span lang="en">Platform</span></dt><dd><span lang="de">macOS 15 oder neuer, Apple-Chip und Intel</span><span lang="en">macOS 15 or newer, Apple silicon and Intel</span></dd>
+        <dt><span lang="de">Technik</span><span lang="en">Stack</span></dt><dd>Swift, SwiftUI, rsync 3.5.2</dd>
+        <dt><span lang="de">Quellcode</span><span lang="en">Source</span></dt><dd><span lang="de">auf Anfrage an info(at)lurohome.de</span><span lang="en">on request at info(at)lurohome.de</span></dd>
+        <dt><span lang="de">Lizenz</span><span lang="en">License</span></dt><dd>GPL-3.0</dd>
+      </dl>
+    </div>
+  </div>
+  <!--/PAKET-DA-->
+  <!--PAKET-FEHLT--><p class="lead" style="max-width:760px"><span lang="de">Der Download ist gerade nicht bereit. Bitte später noch einmal nachsehen.</span><span lang="en">The download is not available right now. Please check back later.</span></p><!--/PAKET-FEHLT-->
+</section>
+
+<section id="stand">
+  <p class="eyebrow"><span lang="de">Stand</span><span lang="en">Status</span></p>
+  <h2><span lang="de">Was geht, <em>was noch nicht</em></span><span lang="en">What works, <em>what does not yet</em></span></h2>
+  <p class="lead" style="max-width:760px"><span lang="de">Spiegelwerk ist am Anfang. Heute funktionieren Vergleichen, Kopieren, Exakte Kopie und Papierkorb aufräumen. <strong>Noch nicht dabei:</strong> automatischer Zeitplan, Ziele per SSH (NAS, Server), Verlauf mit Protokollen und eine Wiederherstellen-Ansicht. Bis dahin startest du Backups selbst und holst Dateien aus dem Ziel per Finder zurück. Ein wechselseitiger Abgleich ist nicht geplant; die App richtet nur Quelle nach Ziel ein.</span><span lang="en">Spiegelwerk is at the beginning. Today, Compare, Copy, Exact copy and Empty the trash work. <strong>Not yet included:</strong> an automatic schedule, SSH destinations (NAS, servers), a history with logs and a restore view. Until then you start backups yourself and get files back from the destination with the Finder. Two-way sync is not planned; the app only sets up source to destination.</span></p>
+  <div class="road">
+    <div class="done"><p class="v">0.3</p><h3><span lang="de">Vergleichen, Kopieren, Exakte Kopie, Papierkorb, eigenes rsync</span><span lang="en">Compare, copy, exact copy, trash, bundled rsync</span></h3></div>
+    <div><p class="v">→</p><h3><span lang="de">SSH-Ziele (NAS, Server)</span><span lang="en">SSH destinations (NAS, servers)</span></h3></div>
+    <div><p class="v">→</p><h3><span lang="de">Verlauf und Protokolle</span><span lang="en">History and logs</span></h3></div>
+    <div><p class="v">→</p><h3><span lang="de">Zeitplan und Mitteilungen bei Fehlern</span><span lang="en">Schedule and notifications on errors</span></h3></div>
+    <div><p class="v">→</p><h3><span lang="de">Wiederherstellen, dann 1.0.0</span><span lang="en">Restore, then 1.0.0</span></h3></div>
+  </div>
+</section>
+
+<section id="hinweis">
+  <p class="eyebrow"><span lang="de">Hinweis</span><span lang="en">Note</span></p>
+  <h2><span lang="de">Freie <em>Software</em></span><span lang="en">Free <em>software</em></span></h2>
+  <p class="small" style="margin:0 0 14px"><span lang="de"><strong>Haftungshinweis:</strong> Spiegelwerk ist ein privates Hobbyprojekt und wird kostenlos bereitgestellt. Eine Gewährleistung wird nicht übernommen, soweit das gesetzlich zulässig ist. Die Nutzung erfolgt auf eigenes Risiko; das gilt besonders für „Exakte Kopie“, die im Ziel löscht. Es besteht keine Verpflichtung zu Support, Fehlerbehebung oder Weiterentwicklung. Gebaut mit Hilfe von KI, mehr dazu im Beitrag <a href="../vibecoding/">Vibecoding</a>.</span><span lang="en"><strong>Disclaimer:</strong> Spiegelwerk is a private hobby project, provided free of charge. To the extent permitted by law, no warranty is given. Use at your own risk; this applies especially to “Exact copy”, which deletes in the destination. There is no obligation to provide support, fixes or further development. Built with the help of AI, more on that in the article <a href="../vibecoding/">Vibecoding</a>.</span></p>
+  <p class="small" style="margin:0"><span lang="de"><strong>Lizenz und Quelltext:</strong> Spiegelwerk steht unter der GPL-3.0. Die App enthält rsync 3.5.2 (GPL-3.0, <a href="https://rsync.samba.org" target="_blank" rel="noopener noreferrer">rsync.samba.org</a>). Den Quelltext von Spiegelwerk und des mitgelieferten rsync gibt es auf Anfrage an info(at)lurohome.de.</span><span lang="en"><strong>License and source:</strong> Spiegelwerk is licensed under the GPL-3.0. The app contains rsync 3.5.2 (GPL-3.0, <a href="https://rsync.samba.org" target="_blank" rel="noopener noreferrer">rsync.samba.org</a>). The source code of Spiegelwerk and of the bundled rsync is available on request at info(at)lurohome.de.</span></p>
+</section>
+
+<footer>
+  <a class="luro" href="https://lurohome.de/" aria-label="luro · lurohome.de">lu<em>ro</em></a>
+  <span class="sp">Spiegelwerk · <span lang="de">Version @@SW_VERSION@@</span><span lang="en">Version @@SW_VERSION@@</span> · GPL-3.0</span>
+  <a href="../"><span lang="de">Alle Projekte</span><span lang="en">All projects</span></a>
+  <a href="../impressum.html"><span lang="de">Impressum</span><span lang="en">Legal notice</span></a>
+  <a href="../impressum.html#datenschutz"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a>
+  <span><span lang="de">Keine Cookies, kein Tracking</span><span lang="en">No cookies, no tracking</span></span>
+</footer>
+</div>
