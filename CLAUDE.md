@@ -9,7 +9,7 @@ Statische Website von Lutz (luro): Übersicht der Hobbyprojekte, je eine Projekt
 
 ## Bauen und versionieren
 
-1. `python3 src/build.py` baut `dist/` und `lurohome-website-<Datum>.zip`. Version und Commit stehen in jeder Fußzeile („Stand …“, Version und Commit im Tooltip).
+1. `python3 src/build.py` baut `dist/` und `lurohome-website-<Datum>.zip`. Version und Commit stehen in jeder Fußzeile („Stand …“, Version und Commit im Tooltip). Ältere `lurohome-website-*.zip` im Projektordner löscht `build.py` danach selbst.
 2. Zeigt der Browser nach dem Upload die alte Seite: Zwischenspeicher. In Safari hilft ⌥⌘R.
 
 ## Was Claude darf (feste Regeln, Entscheidung von Lutz, 08.11.2026)

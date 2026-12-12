@@ -423,6 +423,9 @@ with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED) as zf:
     for f in sorted(DIST.rglob('*')):
         if f.is_file() and not any(x in f.relative_to(DIST).as_posix() for x in ('lichtkammer/download/','rotorwacht/download/','ordnerwerk/download/')): zf.write(f,f.relative_to(DIST).as_posix())  # Lichtkammer-Download nicht ins Zip (zu groß, geht per deploy.sh)
 print('fertig:',z)
+# Ältere Zip-Stände im Projektordner entfernen, erst jetzt, wo die neue vollständig geschrieben ist
+for alt in ROOT.glob('lurohome-website-*.zip'):
+    if alt!=z: alt.unlink(); print('alte Zip gelöscht:',alt.name)
 print(f'Version {VERSION} (Commit {COMMIT})')
 if GEAENDERT:
     print('Achtung: Änderungen in src/ oder logos/ sind noch nicht committet. Erst committen, dann neu bauen und hochladen.')
