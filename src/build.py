@@ -53,8 +53,8 @@ PROJEKTE=[
        de='Zeigt alle Metadaten eines Bildes (EXIF, IPTC, XMP, Hersteller-Tags) übersichtlich, durchsuchbar und exportierbar. Bild in den Browser ziehen, fertig. Läuft im eigenen Container im Heimnetz, speichert nichts und verändert keine Originale.',
        en='Shows all metadata of a picture (EXIF, IPTC, XMP, maker tags) clearly, searchable and exportable. Drop an image into the browser, done. Runs in its own container on your home network, stores nothing and never changes originals.'),
   dict(ordner='rotorwacht', name='Rotor<em>wacht</em>', version='', lizenz='MIT', repo='luro611/rotorwacht', status=('Spiel','Game'), os='macOS', kategorie='GameApplication',
-       de='Hubschrauber-Rettungsspiel für den Mac: Nach Naturkatastrophen Menschen von Dächern und Anhöhen holen und ins Lager bringen. Zehn Einsätze, fünf Stufen, Endlosmodus, Controller, Bestenliste und ein Übungsmodus, mit Download. Selbst gebaut mit Swift und SpriteKit.',
-       en='A helicopter rescue game for the Mac: after natural disasters, pick people up from rooftops and hilltops and bring them to the camp. Ten missions, five levels, endless mode, controller support, high scores and a practice mode, with download. Built in-house with Swift and SpriteKit.'),
+       de='Hubschrauber-Rettungsspiel für den Mac: Nach Naturkatastrophen Menschen von Dächern und Anhöhen holen und ins Lager bringen. Elf Einsätze, fünf Stufen, Endlosmodus, Controller, Bestenliste und ein Übungsmodus, mit Download. Selbst gebaut mit Swift und SpriteKit.',
+       en='A helicopter rescue game for the Mac: after natural disasters, pick people up from rooftops and hilltops and bring them to the camp. Eleven missions, five levels, endless mode, controller support, high scores and a practice mode, with download. Built in-house with Swift and SpriteKit.'),
   dict(ordner='ordnerwerk', name='Ordner<em>werk</em>', version='', lizenz='GPL-3.0', repo='luro611/ordnerwerk', status=('Mac-App','Mac app'), os='macOS',
        de='Werkzeugkasten für deine Ordner, eine Mac-App ohne Terminal: Backups mit rsync (erst vergleichen, dann kopieren, nach Zeitplan, mit Ständen, auf Server), Wiederherstellen und Backup prüfen, doppelte Dateien finden, Ordner zusammenführen, umbenennen, packen und mit dem Commander Dateien in zwei Fenstern verwalten. Alles mit Vorschau, Papierkorb statt endgültigem Löschen. In fünf Sprachen, mit Download.',
        en='A folder toolkit, a Mac app with no Terminal needed: backups with rsync (compare first, then copy, on a schedule, with versions, to servers), restore and check backups, find duplicate files, merge folders, rename, zip and manage files in two panes with the Commander. Everything with a preview, trash instead of permanent deletion. In five languages, with download.'),
@@ -136,7 +136,7 @@ def software(p, beschreibung):
     return d
 
 # Vorschaubild beim Teilen von Links (Datei unter src/bilder/<ordner>/): Ordner -> (Datei, Breite, Höhe)
-TEILBILD={'rotorwacht':'tunnel-pass.jpg','permlens':'uebersicht.png'}
+TEILBILD={'rotorwacht':'startmenue.png','permlens':'uebersicht.png'}
 def teilbild(pfad):
     datei=TEILBILD.get(pfad.rstrip('/'))
     if not datei or not (HERE/'bilder'/pfad/datei).exists(): return '<meta name="twitter:card" content="summary">\n'
@@ -250,7 +250,7 @@ SEITEN={'mediadb':('MediaDB','MediaDB – selbst gehostete Datenbank für CDs, M
                    {'<!--VERSION-->':version('Proxmox-Permission-Manager')}),
         'lichtkammer':('Lichtkammer · lurohome','Lichtkammer – schlankes Foto-CMS für eigene Bilder: Galerien, Seiten aus Blöcken, Veröffentlichen als fertiges HTML. PHP und SQLite auf einfachem Webspace oder Docker im Homelab. Testversion mit Installations- und Bedienungsanleitung, Download und Echtheitsprüfung.',{}),
         'iptc':('IPTC · lurohome','IPTC – lokale Web-Anwendung, die alle Metadaten eines Bildes (EXIF, IPTC, XMP) ausliest und übersichtlich zeigt. Läuft im Heimnetz, speichert nichts. In Entwicklung.',{}),
-        'rotorwacht':('Rotorwacht · lurohome','Rotorwacht – Hubschrauber-Rettungsspiel für den Mac mit zehn Einsätzen, fünf Stufen, Zwischenzielen, Funk, Controller und Bestenliste. Mit Download für den Mac.',{}),
+        'rotorwacht':('Rotorwacht · lurohome','Rotorwacht – Hubschrauber-Rettungsspiel für den Mac mit elf Einsätzen, fünf Stufen, Zwischenzielen, Funk, Controller und Bestenliste. Mit Download für den Mac.',{}),
         'ordnerwerk':('Ordnerwerk · lurohome','Ordnerwerk – Werkzeugkasten für deine Ordner, eine Mac-App: Backups mit rsync, Zeitplan, Stände, Wiederherstellen, Duplikate, Ordner zusammenführen, Commander und mehr. Mit ausführlicher Anleitung, Download und Quelltext auf GitHub.',{}),
         'paperless-ngx-backup':('paperless-ngx Backup · lurohome','paperless-ngx Backup – Backup und Wiederherstellung für paperless-ngx mit grafischer Oberfläche. Bald, in Planung.',{}),
         'homelab-handbuch':('Homelab-Handbuch · lurohome','Homelab-Handbuch – ein Buch für Einsteiger: Schritt für Schritt zum eigenen Homeserver mit Proxmox, jede Anwendung in einem eigenen LXC, verwaltet mit Dockhand. In Arbeit.',{}),
