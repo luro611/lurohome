@@ -43,9 +43,9 @@ PROJEKTE=[
   dict(ordner='permlens', name='Perm<em>Lens</em>', version=version('Proxmox-Permission-Manager'), lizenz='GPL-3.0', repo='luro611/permlens',
        de='Rechte-Manager für LXC-Container, derzeit speziell für Proxmox VE. Zeigt, welche Benutzer es in deinen Containern gibt, wer sie auf dem Host sind und wer auf welche eingehängten Ordner und NAS-Freigaben zugreifen darf. PermLens findet typische Rechte-Probleme von selbst, beantwortet „Kann X hier schreiben?“ Schritt für Schritt, auch für Docker-Apps, und setzt die Lösung auf Wunsch selbst um, mit Vorschau und Rückgängig.',
        en='A permission manager for LXC containers, currently built specifically for Proxmox VE. Shows which users exist in your containers, who they are on the host and who may access which mounted folders and NAS shares. PermLens finds common permission problems on its own, answers “Can X write here?” step by step, for Docker apps too, and, if you want, applies the fix itself, with preview and undo.'),
-  # Vorabversion 0.1.0-rc1, Repo luro611/lichtkammer öffentlich (seit 21.11.2026). Stand in lichtkammer/README.md
+  # Version 1.0.0 (Download auf der Seite), Repo luro611/lichtkammer öffentlich (seit 21.11.2026). Stand in lichtkammer/README.md
   dict(ordner='lichtkammer', name='Licht<em>kammer</em>', version='', lizenz='AGPL-3.0', repo='luro611/lichtkammer',
-       status=('Vorabversion','Pre-release'),
+       status=('Version 1.0.0','Version 1.0.0'),
        de='Schlankes Open-Source-Foto-CMS für ausschließlich eigene Bilder: hochladen, automatisch verkleinern, in Galerien ordnen, Seiten aus Blöcken bauen und als fertiges HTML veröffentlichen, mit Vorschau und Rückgängig. Läuft auf einfachem Webspace mit PHP und SQLite, für den nur FTP nötig ist, oder in Docker. Verwaltung auf Deutsch, auch für Laien.',
        en='A lean open-source photo CMS for your own pictures only: upload, resize automatically, arrange in galleries, build pages from blocks and publish as ready-made HTML, with preview and undo. Runs on simple web hosting with PHP and SQLite that only needs FTP, or in Docker. German-language admin, usable by non-experts.'),
   # In Entwicklung: IPTC 0.1.0-dev (Repo luro611/iptc privat), Rotorwacht (Version aus dem ZIP-Namen; luro611/rotorwacht öffentlich, Download auf der Seite), paperless-ngx Backup in Planung ("bald")
@@ -220,7 +220,7 @@ LK_SIG_ID='luro@lurohome.de'   # Kennung in allowed_signers, gleich wie in der A
 def lichtkammer_paket():
     def mb(n,de): return f'{n/1e6:.1f}'.replace('.',',' if de else '.')+' MB'
     zips=sorted(LK_DIR.glob('lichtkammer-testpaket-*.zip'),key=lambda f:[int(x) if x.isdigit() else x for x in re.split(r'[.\-]',f.name)]) if LK_DIR.exists() else []
-    d={'@@SIG_ID@@':LK_SIG_ID,'@@LK_VERSION@@':'0.1.0-rc1'}
+    d={'@@SIG_ID@@':LK_SIG_ID,'@@LK_VERSION@@':'1.0.0'}
     if not zips: return d, False, False
     z=zips[-1]; sha=Path(str(z)+'.sha256'); pdf=LK_DIR/'Lichtkammer-Anleitung.pdf'
     if not sha.exists() or not pdf.exists(): raise SystemExit(f'Lichtkammer-Paket unvollständig: {sha.name} oder Lichtkammer-Anleitung.pdf fehlt in {LK_DIR}')
@@ -248,7 +248,7 @@ SEITEN={'mediadb':('MediaDB','MediaDB – selbst gehostete Datenbank für CDs, M
                    {'<!--EAN-->':ean_svg(),'<!--VERSION-->':version('mediadb')}),
         'permlens':('PermLens','PermLens – Rechte-Manager für LXC-Container, derzeit speziell für Proxmox VE. Zeigt Benutzer, UID-Mapping, Mounts, Freigaben und Docker-Apps und erklärt, wer wo schreiben darf. Version '+version('Proxmox-Permission-Manager')+', freie Software auf GitHub.',
                    {'<!--VERSION-->':version('Proxmox-Permission-Manager')}),
-        'lichtkammer':('Lichtkammer · lurohome','Lichtkammer – schlankes Foto-CMS für eigene Bilder: Galerien, Seiten aus Blöcken, Veröffentlichen als fertiges HTML. PHP und SQLite auf einfachem Webspace oder Docker im Homelab. Testversion mit Installations- und Bedienungsanleitung, Download und Echtheitsprüfung.',{}),
+        'lichtkammer':('Lichtkammer · lurohome','Lichtkammer – schlankes Foto-CMS für eigene Bilder: Galerien, Seiten aus Blöcken, Veröffentlichen als fertiges HTML. PHP und SQLite auf einfachem Webspace oder Docker im Homelab. Version 1.0.0 mit Installations- und Bedienungsanleitung, Download und Echtheitsprüfung.',{}),
         'iptc':('IPTC · lurohome','IPTC – lokale Web-Anwendung, die alle Metadaten eines Bildes (EXIF, IPTC, XMP) ausliest und übersichtlich zeigt. Läuft im Heimnetz, speichert nichts. In Entwicklung.',{}),
         'rotorwacht':('Rotorwacht · lurohome','Rotorwacht – Hubschrauber-Rettungsspiel für den Mac mit elf Einsätzen, fünf Stufen, Zwischenzielen, Funk, Controller und Bestenliste. Mit Download für den Mac.',{}),
         'ordnerwerk':('Ordnerwerk · lurohome','Ordnerwerk – Werkzeugkasten für deine Ordner, eine Mac-App: Backups mit rsync, Zeitplan, Stände, Wiederherstellen, Duplikate, Ordner zusammenführen, Commander und mehr. Mit ausführlicher Anleitung, Download und Quelltext auf GitHub.',{}),
@@ -414,7 +414,7 @@ if TIPPS:
 shutil.copy2(HERE/'favicon.svg',DIST/'favicon.svg')
 llms=(HERE/'llms.txt').read_text(encoding='utf-8')
 llms=llms.replace('<!--PROJEKTE-->','\n'.join(f"- [{p['name'].replace('<em>','').replace('</em>','')}]({SITE}{p['ordner']}/): {p['de']}"
-                                               +(f" Quellcode: https://github.com/{p['repo']}" if p['repo'] else (' Testversion mit Download, Quellcode noch nicht öffentlich.' if p['ordner']=='lichtkammer' else ' Download für den Mac, Quellcode noch nicht öffentlich.' if p['ordner'] in ('rotorwacht','ordnerwerk') else ' Noch nicht veröffentlicht.')) for p in PROJEKTE))
+                                               +(f" Quellcode: https://github.com/{p['repo']}" if p['repo'] else (' Download für den Mac, Quellcode noch nicht öffentlich.' if p['ordner'] in ('rotorwacht','ordnerwerk') else ' Noch nicht veröffentlicht.')) for p in PROJEKTE))
 llms=llms.replace('<!--TIPPS-->','\n'.join(f"- [{t['titel'][0]}]({SITE}tipps/{t['ordner']}/): {t['de']}" for t in TIPPS))
 (DIST/'llms.txt').write_text(llms,encoding='utf-8')
 
