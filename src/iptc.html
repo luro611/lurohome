@@ -3,24 +3,33 @@
   <a class="brand" href="#top">IPTC</a>
   <div class="links">
     <a href="../">← lurohome</a>
+    <a href="#hinweis-ordnerwerk"><span lang="de">Hinweis</span><span lang="en">Notice</span></a>
     <a href="#idee"><span lang="de">Die Idee</span><span lang="en">The idea</span></a>
     <a href="#funktionen"><span lang="de">Funktionen</span><span lang="en">Features</span></a>
-    <a href="#betrieb"><span lang="de">Betrieb</span><span lang="en">Hosting</span></a>
-    <a href="#fahrplan"><span lang="de">Fahrplan</span><span lang="en">Roadmap</span></a>
+    <a href="#stand"><span lang="de">Stand</span><span lang="en">Status</span></a>
   </div>
   <div class="pill" role="group" aria-label="Sprache / Language"><button type="button" id="lang-de" data-lang="de" aria-pressed="true">DE</button><button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button></div>
   <div class="pill"><button type="button" id="theme" aria-label="Farbschema wechseln">◐ Theme</button></div>
 </nav>
 
+<section id="hinweis-ordnerwerk">
+  <div class="notice">
+    <p class="eyebrow"><span lang="de">Eingestellt · 20.12.2026</span><span lang="en">Discontinued · 20 Dec 2026</span></p>
+    <h2><span lang="de">IPTC wandert nach <em>Ordnerwerk</em></span><span lang="en">IPTC is moving to <em>Ordnerwerk</em></span></h2>
+    <p class="lead" style="max-width:820px;margin-bottom:18px"><span lang="de">IPTC wird als Web-Anwendung nicht weitergeführt und nicht veröffentlicht. Das Lesen und Bearbeiten von Bild-Metadaten (EXIF, IPTC, XMP) soll stattdessen als eigene Funktion in die Mac-App Ordnerwerk kommen, die damit wie ein Schweizer Taschenmesser um einen weiteren Baustein wächst. Geplant, einen Termin gibt es nicht. Die Beschreibung unten ist deshalb ein Ausblick auf diese Funktion und kein Produkt, das es zu installieren gäbe.</span><span lang="en">IPTC will not be continued or released as a web app. Reading and editing image metadata (EXIF, IPTC, XMP) is meant to become a feature of its own in the Mac app Ordnerwerk instead, which grows by one more module, like a Swiss army knife. Planned, no date. The description below is therefore an outlook on that feature, not a product you could install.</span></p>
+    <p class="actions" style="margin:0"><a class="btn" href="../ordnerwerk/"><span lang="de">Zu Ordnerwerk</span><span lang="en">To Ordnerwerk</span></a></p>
+  </div>
+</section>
+
 <header class="hero" id="top">
   <div>
     <p class="eyebrow"><span lang="de">Metadaten · ExifTool · Heimnetz</span><span lang="en">Metadata · ExifTool · home network</span></p>
     <h1>IPT<em>C</em></h1>
-    <p class="intro"><span lang="de"><strong>Alles, was in einem Bild steckt.</strong> Eine lokale Web-Anwendung, die EXIF, IPTC, XMP, Hersteller-Tags und Container-Metadaten ausliest und übersichtlich zeigt. Bild in den Browser ziehen, fertig. Läuft im eigenen Container im Heimnetz, ohne Cloud und ohne Telemetrie.</span><span lang="en"><strong>Everything hidden inside a picture.</strong> A local web app that reads EXIF, IPTC, XMP, maker tags and container metadata and shows them clearly. Drop an image into the browser, done. Runs in its own container on your home network, without cloud and without telemetry.</span></p>
-    <p class="status"><span class="tag on"><span lang="de">In Entwicklung · 0.1.0-dev</span><span lang="en">In development · 0.1.0-dev</span></span> <span lang="de">Die Abnahme auf dem Testserver läuft. Noch nicht zum Download; die Veröffentlichung folgt.</span><span lang="en">Acceptance testing on a test server is under way. Not yet available for download; the release will follow.</span></p>
+    <p class="intro"><span lang="de"><strong>Alles, was in einem Bild steckt.</strong> So war IPTC gedacht: EXIF, IPTC, XMP, Hersteller-Tags und Container-Metadaten auslesen und übersichtlich zeigen, ohne Cloud und ohne Telemetrie. Als Web-Anwendung kommt das nicht mehr; als Funktion in Ordnerwerk soll es später dazukommen.</span><span lang="en"><strong>Everything hidden inside a picture.</strong> That is what IPTC was meant to be: read EXIF, IPTC, XMP, maker tags and container metadata and show them clearly, without cloud and without telemetry. The web app will not happen; as a feature in Ordnerwerk it is meant to follow later.</span></p>
+    <p class="status"><span class="tag"><span lang="de">Eingestellt</span><span lang="en">Discontinued</span></span> <span lang="de">Kein Download, keine Veröffentlichung. Die Funktion wandert nach Ordnerwerk.</span><span lang="en">No download, no release. The feature is moving to Ordnerwerk.</span></p>
   </div>
   <div class="scan" aria-label="Beispiel: ein Bild, alle Metadaten">
-    <p class="step"><span><span lang="de">1 · Bild hineinziehen</span><span lang="en">1 · Drop in an image</span></span><span><span lang="de">Beispiel</span><span lang="en">Example</span></span></p>
+    <p class="step"><span><span lang="de">1 · Bild hineinziehen</span><span lang="en">1 · Drop in an image</span></span><span><span lang="de">Ausblick</span><span lang="en">Outlook</span></span></p>
     <ol class="tracks map">
       <li><span class="n">EXIF</span><span class="mono"><span lang="de">Kamera · Objektiv · Belichtung</span><span lang="en">Camera · lens · exposure</span></span><span class="t">✓</span></li>
       <li><span class="n">IPTC</span><span class="mono"><span lang="de">Titel · Urheber · Stichwörter</span><span lang="en">Title · author · keywords</span></span><span class="t">✓</span></li>
@@ -34,60 +43,40 @@
 
 <section id="idee">
   <p class="eyebrow"><span lang="de">Die Idee</span><span lang="en">The idea</span></p>
-  <h2><span lang="de">Nur <em>lesen</em>, nichts speichern</span><span lang="en">Only <em>read</em>, store nothing</span></h2>
-  <p class="lead" style="max-width:760px"><span lang="de">Fotos tragen viel mehr mit sich herum, als man sieht: Kamera und Objektiv, Aufnahmezeit, Urheber, Stichwörter, Bearbeitungsschritte und oft auch den Aufnahmeort. IPTC macht das sichtbar, bevor ein Bild weitergegeben wird. Die Originale werden nie verändert, und hochgeladene Dateien werden nicht gespeichert: Sie liegen nur im Arbeitsspeicher des Containers und sind nach der Antwort weg.</span><span lang="en">Photos carry far more than you see: camera and lens, time of capture, author, keywords, editing steps and often the place where it was taken. IPTC makes that visible before a picture is passed on. Originals are never changed, and uploaded files are not stored: they only live in the container’s memory and are gone after the answer.</span></p>
+  <h2><span lang="de">Erst <em>lesen</em>, nichts nach außen</span><span lang="en">First <em>read</em>, nothing leaves your Mac</span></h2>
+  <p class="lead" style="max-width:760px"><span lang="de">Fotos tragen viel mehr mit sich herum, als man sieht: Kamera und Objektiv, Aufnahmezeit, Urheber, Stichwörter, Bearbeitungsschritte und oft auch den Aufnahmeort. Eine Funktion für Bild-Metadaten würde das sichtbar machen, bevor ein Bild weitergegeben wird, und später auch das Bearbeiten erlauben. Gedacht ist: Die Originale werden nie ohne Vorschau und Bestätigung verändert.</span><span lang="en">Photos carry far more than you see: camera and lens, time of capture, author, keywords, editing steps and often the place where it was taken. A feature for image metadata would make that visible before a picture is passed on and later allow editing it too. The idea: originals are never changed without a preview and confirmation.</span></p>
 </section>
 
 <section id="funktionen">
-  <p class="eyebrow"><span lang="de">Was IPTC kann</span><span lang="en">What IPTC does</span></p>
+  <p class="eyebrow"><span lang="de">Was geplant war</span><span lang="en">What was planned</span></p>
   <h2><span lang="de">Übersichtlich, <em>durchsuchbar</em>, exportierbar</span><span lang="en">Clear, <em>searchable</em>, exportable</span></h2>
   <div class="grid">
-    <div><p class="kicker"><span lang="de">Formate</span><span lang="en">Formats</span></p><h3><span lang="de">Von JPEG bis RAW</span><span lang="en">From JPEG to RAW</span></h3><p><span lang="de">JPEG, PNG, TIFF, WebP, HEIC/HEIF, AVIF und RAW (Canon CR2/CR3, Nikon NEF, Sony ARW, DNG), bis 200 MB je Datei. Ausgelesen wird mit ExifTool.</span><span lang="en">JPEG, PNG, TIFF, WebP, HEIC/HEIF, AVIF and RAW (Canon CR2/CR3, Nikon NEF, Sony ARW, DNG), up to 200 MB per file. Reading is done with ExifTool.</span></p></div>
-    <div><p class="kicker"><span lang="de">Ansicht</span><span lang="en">View</span></p><h3><span lang="de">Gruppen, Suche, Konflikte</span><span lang="en">Groups, search, conflicts</span></h3><p><span lang="de">Alle Werte nach Gruppen und Reitern, mit Suche und eingebetteter Vorschau. Widersprüchliche Werte, etwa zwischen EXIF und XMP, werden sichtbar gemacht.</span><span lang="en">All values by group and tab, with search and the embedded preview. Conflicting values, for example between EXIF and XMP, are made visible.</span></p></div>
-    <div><p class="kicker"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></p><h3><span lang="de">Heikles markiert</span><span lang="en">Sensitive data flagged</span></h3><p><span lang="de">Standort und Seriennummern werden markiert, damit du vor dem Weitergeben siehst, was mitwandert.</span><span lang="en">Location and serial numbers are flagged so you see what travels along before passing a picture on.</span></p></div>
-    <div><p class="kicker"><span lang="de">Export</span><span lang="en">Export</span></p><h3><span lang="de">JSON, CSV und Text</span><span lang="en">JSON, CSV and text</span></h3><p><span lang="de">Das Ergebnis lässt sich exportieren. Die Oberfläche gibt es auf Deutsch und Englisch, hell und dunkel.</span><span lang="en">The result can be exported. The interface comes in German and English, light and dark.</span></p></div>
-    <div><p class="kicker"><span lang="de">Anmeldung</span><span lang="en">Sign-in</span></p><h3><span lang="de">Ein Passwort, nur Heimnetz</span><span lang="en">One password, home network only</span></h3><p><span lang="de">Anmeldung mit einem Passwort, wachsende Sperre nach Fehlversuchen je Client-Adresse, nur aus dem Heimnetz erreichbar.</span><span lang="en">Sign-in with one password, a growing lockout after failed attempts per client address, reachable from the home network only.</span></p></div>
-    <div><p class="kicker"><span lang="de">Container</span><span lang="en">Container</span></p><h3><span lang="de">Gehärtet</span><span lang="en">Hardened</span></h3><p><span lang="de">Läuft ohne Root-Rechte und schreibgeschützt, braucht keine ausgehenden Verbindungen und hat keinen Ordner, der gesichert werden müsste.</span><span lang="en">Runs without root privileges and read-only, needs no outgoing connections and has no folder that would need a backup.</span></p></div>
+    <div><p class="kicker"><span lang="de">Formate</span><span lang="en">Formats</span></p><h3><span lang="de">Von JPEG bis RAW</span><span lang="en">From JPEG to RAW</span></h3><p><span lang="de">JPEG, PNG, TIFF, WebP, HEIC/HEIF, AVIF und RAW (Canon CR2/CR3, Nikon NEF, Sony ARW, DNG), bis 200 MB je Datei. Ausgelesen würde mit ExifTool.</span><span lang="en">JPEG, PNG, TIFF, WebP, HEIC/HEIF, AVIF and RAW (Canon CR2/CR3, Nikon NEF, Sony ARW, DNG), up to 200 MB per file. Reading would be done with ExifTool.</span></p></div>
+    <div><p class="kicker"><span lang="de">Ansicht</span><span lang="en">View</span></p><h3><span lang="de">Gruppen, Suche, Konflikte</span><span lang="en">Groups, search, conflicts</span></h3><p><span lang="de">Alle Werte nach Gruppen, mit Suche und eingebetteter Vorschau. Widersprüchliche Werte, etwa zwischen EXIF und XMP, würden sichtbar gemacht.</span><span lang="en">All values by group, with search and the embedded preview. Conflicting values, for example between EXIF and XMP, would be made visible.</span></p></div>
+    <div><p class="kicker"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></p><h3><span lang="de">Heikles markiert</span><span lang="en">Sensitive data flagged</span></h3><p><span lang="de">Standort und Seriennummern würden markiert, damit du vor dem Weitergeben siehst, was mitwandert.</span><span lang="en">Location and serial numbers would be flagged so you see what travels along before passing a picture on.</span></p></div>
+    <div><p class="kicker"><span lang="de">Export</span><span lang="en">Export</span></p><h3><span lang="de">JSON, CSV und Text</span><span lang="en">JSON, CSV and text</span></h3><p><span lang="de">Das Ergebnis ließe sich exportieren.</span><span lang="en">The result could be exported.</span></p></div>
   </div>
 </section>
 
-<section id="betrieb">
-  <p class="eyebrow"><span lang="de">Betrieb</span><span lang="en">Hosting</span></p>
-  <h2><span lang="de">Ein Container im <em>eigenen LXC</em></span><span lang="en">One container in <em>its own LXC</em></span></h2>
-  <div class="two">
-    <div>
-      <p class="small" style="font-size:15px;max-width:none"><span lang="de">IPTC läuft als ein Docker-Container, zum Beispiel in einem kleinen Debian-LXC auf Proxmox (2 Kerne, 2 GB RAM, 8 GB Platte), verwaltet mit Dockhand oder <span class="mono">docker compose</span>. Für HTTPS steht der Nginx Proxy Manager davor. Eine Anleitung dafür gehört zum Projekt. Aktualisieren: neues Image holen und den Stack neu starten.</span><span lang="en">IPTC runs as one Docker container, for example in a small Debian LXC on Proxmox (2 cores, 2 GB RAM, 8 GB disk), managed with Dockhand or <span class="mono">docker compose</span>. Nginx Proxy Manager sits in front for HTTPS. A guide for this is part of the project. Updating: pull the new image and restart the stack.</span></p>
-    </div>
-    <div>
-      <dl class="facts">
-  <dt><span lang="de">Stand</span><span lang="en">Status</span></dt><dd><span lang="de">0.1.0-dev, in Abnahme</span><span lang="en">0.1.0-dev, in acceptance</span></dd>
-  <dt><span lang="de">Technik</span><span lang="en">Stack</span></dt><dd>Python, FastAPI, ExifTool</dd>
-  <dt><span lang="de">Betrieb</span><span lang="en">Run</span></dt><dd>Docker · LXC</dd>
-  <dt><span lang="de">Zugriff</span><span lang="en">Access</span></dt><dd><span lang="de">Nur Heimnetz, mit Passwort</span><span lang="en">Home network only, with password</span></dd>
-  <dt><span lang="de">Lizenz</span><span lang="en">License</span></dt><dd>GPL-3.0-or-later</dd>
-</dl>
-    </div>
-  </div>
-</section>
-
-<section id="fahrplan">
-  <p class="eyebrow"><span lang="de">Fahrplan</span><span lang="en">Roadmap</span></p>
-  <h2><span lang="de">Vom Auslesen zur <em>Ordneransicht</em></span><span lang="en">From reading to the <em>folder view</em></span></h2>
-  <div class="road">
-    <div class="done"><p class="v">0.1</p><h3><span lang="de">Bild auslesen, Export, Anmeldung</span><span lang="en">Read an image, export, sign-in</span></h3><span class="tag on s"><span lang="de">in Abnahme</span><span lang="en">in acceptance</span></span></div>
-    <div><p class="v">0.2</p><h3><span lang="de">Ordneransicht auf eingebundenen Medien, Einstellungen</span><span lang="en">Folder view on mounted media, settings</span></h3><span class="tag s"><span lang="de">geplant</span><span lang="en">planned</span></span></div>
-  </div>
+<section id="stand">
+  <p class="eyebrow"><span lang="de">Stand</span><span lang="en">Status</span></p>
+  <h2><span lang="de">Wie es <em>weitergeht</em></span><span lang="en">What <em>happens next</em></span></h2>
+  <dl class="facts" style="max-width:760px">
+    <dt><span lang="de">Stand</span><span lang="en">Status</span></dt><dd><span lang="de">Als Web-Anwendung eingestellt, nie veröffentlicht</span><span lang="en">Discontinued as a web app, never released</span></dd>
+    <dt><span lang="de">Nachfolger</span><span lang="en">Successor</span></dt><dd><span lang="de">Bild-Metadaten als Funktion in <a href="../ordnerwerk/">Ordnerwerk</a>, geplant, ohne Termin</span><span lang="en">Image metadata as a feature in <a href="../ordnerwerk/">Ordnerwerk</a>, planned, no date</span></dd>
+    <dt><span lang="de">Lizenz</span><span lang="en">License</span></dt><dd>GPL-3.0-or-later</dd>
+  </dl>
 </section>
 
 <section id="hinweis">
   <p class="eyebrow"><span lang="de">Hinweis</span><span lang="en">Note</span></p>
   <h2><span lang="de">Freie <em>Software</em></span><span lang="en">Free <em>software</em></span></h2>
-  <p class="small" style="margin:0"><span lang="de"><strong>Haftungshinweis:</strong> IPTC ist ein privates Hobbyprojekt und wird kostenlos bereitgestellt. Eine Gewährleistung wird nicht übernommen, soweit das gesetzlich zulässig ist. Die Nutzung erfolgt auf eigenes Risiko. Es besteht keine Verpflichtung zu Support, Fehlerbehebung oder Weiterentwicklung. IPTC ist noch nicht veröffentlicht. Gebaut mit Hilfe von KI, mehr dazu im Beitrag <a href="../vibecoding/">Vibecoding</a>.</span><span lang="en"><strong>Disclaimer:</strong> IPTC is a private hobby project, provided free of charge. To the extent permitted by law, no warranty is given. Use at your own risk. There is no obligation to provide support, fixes or further development. IPTC is not released yet. Built with the help of AI, more on that in the article <a href="../vibecoding/">Vibecoding</a>.</span></p>
+  <p class="small" style="margin:0"><span lang="de"><strong>Haftungshinweis:</strong> IPTC war ein privates Hobbyprojekt und ist eingestellt. Es gibt keine Veröffentlichung und keinen Support. Gebaut mit Hilfe von KI, mehr dazu im Beitrag <a href="../vibecoding/">Vibecoding</a>.</span><span lang="en"><strong>Disclaimer:</strong> IPTC was a private hobby project and is discontinued. There is no release and no support. Built with the help of AI, more on that in the article <a href="../vibecoding/">Vibecoding</a>.</span></p>
 </section>
 
 <footer>
   <a class="luro" href="https://lurohome.de/" aria-label="luro · lurohome.de">lu<em>ro</em></a>
-  <span class="sp">IPTC · <span lang="de">in Entwicklung</span><span lang="en">in development</span> · GPL-3.0</span>
+  <span class="sp">IPTC · <span lang="de">eingestellt</span><span lang="en">discontinued</span> · GPL-3.0</span>
   <a href="../"><span lang="de">Alle Projekte</span><span lang="en">All projects</span></a>
   <a href="../impressum.html"><span lang="de">Impressum</span><span lang="en">Legal notice</span></a>
   <a href="../impressum.html#datenschutz"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a>
