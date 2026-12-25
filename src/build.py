@@ -48,10 +48,7 @@ PROJEKTE=[
        status=('Version 1.0.0','Version 1.0.0'),
        de='Schlankes Open-Source-Foto-CMS für ausschließlich eigene Bilder: hochladen, automatisch verkleinern, in Galerien ordnen, Seiten aus Blöcken bauen und als fertiges HTML veröffentlichen, mit Vorschau und Rückgängig. Läuft auf einfachem Webspace mit PHP und SQLite, für den nur FTP nötig ist, oder in Docker. Verwaltung auf Deutsch, auch für Laien.',
        en='A lean open-source photo CMS for your own pictures only: upload, resize automatically, arrange in galleries, build pages from blocks and publish as ready-made HTML, with preview and undo. Runs on simple web hosting with PHP and SQLite that only needs FTP, or in Docker. German-language admin, usable by non-experts.'),
-  # IPTC (Web-Anwendung) eingestellt am 20.12.2026, Funktion seit 2.1.0 in Ordnerwerk (Repo luro611/iptc privat, bleibt privat). Rotorwacht (Version aus dem ZIP-Namen; luro611/rotorwacht öffentlich, Download auf der Seite), paperless-ngx Backup in Planung ("bald")
-  dict(ordner='iptc', name='IPT<em>C</em>', version='', lizenz='GPL-3.0', repo=None, status=('Eingestellt · jetzt in Ordnerwerk','Discontinued · now in Ordnerwerk'),
-       de='Die geplante Web-Anwendung für Bild-Metadaten (EXIF, IPTC, XMP) wird nicht weitergeführt und nicht veröffentlicht. Das Lesen und Bearbeiten solcher Metadaten gibt es stattdessen seit Version 2.1.0 in der Mac-App Ordnerwerk.',
-       en='The planned web app for image metadata (EXIF, IPTC, XMP) will not be continued or released. Reading and editing such metadata is instead part of the Mac app Ordnerwerk since version 2.1.0.'),
+  # Rotorwacht (Version aus dem ZIP-Namen; luro611/rotorwacht öffentlich, Download auf der Seite), paperless-ngx Backup in Planung ("bald")
   dict(ordner='rotorwacht', name='Rotor<em>wacht</em>', version='', lizenz='MIT', repo='luro611/rotorwacht', status=('Spiel','Game'), os='macOS', kategorie='GameApplication',
        de='Hubschrauber-Rettungsspiel für den Mac: Nach Naturkatastrophen Menschen von Dächern und Anhöhen holen und ins Lager bringen. Zwölf Einsätze, fünf Stufen, Endlosmodus, Controller, Bestenliste und ein Übungsmodus, mit Download. Selbst gebaut mit Swift und SpriteKit.',
        en='A helicopter rescue game for the Mac: after natural disasters, pick people up from rooftops and hilltops and bring them to the camp. Twelve missions, five levels, endless mode, controller support, high scores and a practice mode, with download. Built in-house with Swift and SpriteKit.'),
@@ -249,7 +246,6 @@ SEITEN={'mediadb':('MediaDB','MediaDB – selbst gehostete Datenbank für CDs, M
         'permlens':('PermLens','PermLens – Rechte-Manager für LXC-Container, derzeit speziell für Proxmox VE. Zeigt Benutzer, UID-Mapping, Mounts, Freigaben und Docker-Apps und erklärt, wer wo schreiben darf. Version '+version('Proxmox-Permission-Manager')+', freie Software auf GitHub.',
                    {'<!--VERSION-->':version('Proxmox-Permission-Manager')}),
         'lichtkammer':('Lichtkammer · lurohome','Lichtkammer – schlankes Foto-CMS für eigene Bilder: Galerien, Seiten aus Blöcken, Veröffentlichen als fertiges HTML. PHP und SQLite auf einfachem Webspace oder Docker im Homelab. Version 1.0.0 mit Installations- und Bedienungsanleitung, Download und Echtheitsprüfung.',{}),
-        'iptc':('IPTC · lurohome','IPTC – eingestellte Web-Anwendung für Bild-Metadaten (EXIF, IPTC, XMP). Die Funktion steckt seit Version 2.1.0 in der Mac-App Ordnerwerk. Nicht veröffentlicht.',{}),
         'rotorwacht':('Rotorwacht · lurohome','Rotorwacht – Hubschrauber-Rettungsspiel für den Mac mit zwölf Einsätzen, fünf Stufen, Zwischenzielen, Funk, Controller und Bestenliste. Mit Download für den Mac.',{}),
         'ordnerwerk':('Ordnerwerk · lurohome','Ordnerwerk – Werkzeugkasten für deine Ordner, eine Mac-App: Backups mit rsync, Zeitplan, Stände, Wiederherstellen, Duplikate, Ordner zusammenführen, Commander, Bild-Metadaten (EXIF, IPTC, XMP) und mehr. Mit ausführlicher Anleitung, Download und Quelltext auf GitHub.',{}),
         'paperless-ngx-backup':('paperless-ngx Backup · lurohome','paperless-ngx Backup – Backup und Wiederherstellung für paperless-ngx mit grafischer Oberfläche. Bald, in Planung.',{}),
@@ -414,7 +410,7 @@ if TIPPS:
 shutil.copy2(HERE/'favicon.svg',DIST/'favicon.svg')
 llms=(HERE/'llms.txt').read_text(encoding='utf-8')
 llms=llms.replace('<!--PROJEKTE-->','\n'.join(f"- [{p['name'].replace('<em>','').replace('</em>','')}]({SITE}{p['ordner']}/): {p['de']}"
-                                               +(f" Quellcode: https://github.com/{p['repo']}" if p['repo'] else (' Download für den Mac, Quellcode noch nicht öffentlich.' if p['ordner'] in ('rotorwacht','ordnerwerk') else (' Eingestellt, nicht veröffentlicht; die Funktion steckt in Ordnerwerk.' if p['ordner']=='iptc' else ' Noch nicht veröffentlicht.'))) for p in PROJEKTE))
+                                               +(f" Quellcode: https://github.com/{p['repo']}" if p['repo'] else (' Download für den Mac, Quellcode noch nicht öffentlich.' if p['ordner'] in ('rotorwacht','ordnerwerk') else ' Noch nicht veröffentlicht.')) for p in PROJEKTE))
 llms=llms.replace('<!--TIPPS-->','\n'.join(f"- [{t['titel'][0]}]({SITE}tipps/{t['ordner']}/): {t['de']}" for t in TIPPS))
 (DIST/'llms.txt').write_text(llms,encoding='utf-8')
 
